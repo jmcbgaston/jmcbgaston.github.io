@@ -6,10 +6,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <script src="{{ '/journey.js' | relative_url }}"></script>
+  <script src="{{ '/journey-clock.js' | relative_url }}"></script>
   <meta name="description" content="{{ page.description | default: site.description | escape }}">
   <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
-  <link rel="stylesheet" href="{{ '/journey-v2.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/journey-v3.css' | relative_url }}">
   <link rel="icon" href="{{ '/mark.svg' | relative_url }}" type="image/svg+xml">
   {% feed_meta %}
 </head>
@@ -28,7 +28,7 @@
     <p class="intro">Exploring how we build better tools, work with intelligent systems, and make good engineering decisions that last.</p>
     <div class="hero-links"><a class="primary" href="#writing">Read the writing</a><a class="quiet-link" href="#work">Explore my projects</a></div>
   </div>
-  <figure class="hero-art"><div class="frame">{% include_relative eustochia-journey.svg %}<button class="mood-toggle" type="button" data-mood-cycle hidden aria-label="Cycle time of day" title="Cycle time of day"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.2 8a7.8 7.8 0 0 1 13-2L20 8M4 16l1.8 2a7.8 7.8 0 0 0 13-2"/></svg></button></div><figcaption><span class="scene-title"><span class="scene-series">Eustochia</span><span class="scene-divider" aria-hidden="true"> / </span><span data-mood-title>After the Storm</span></span><span class="scene-time"><time data-local-clock></time><span data-mood-label aria-live="polite">Original visual / 2026</span></span></figcaption></figure>
+  <figure class="hero-art"><div class="frame">{% include_relative eustochia-journey.svg %}<button class="mood-toggle" type="button" data-mood-cycle hidden aria-label="Cycle time of day" title="Cycle time of day"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.2 8a7.8 7.8 0 0 1 13-2L20 8M4 16l1.8 2a7.8 7.8 0 0 0 13-2"/></svg></button></div><figcaption><span class="scene-title"><span class="scene-series">Eustochia</span><span class="scene-divider" aria-hidden="true"> / </span><span data-mood-title>After the Storm</span></span><span class="scene-time"><time data-local-clock></time><span data-mood-label aria-live="polite">Original visual / 2026</span><button type="button" class="mood-reset" data-mood-reset hidden aria-label="Reset scene to local time" title="Reset scene to local time">Reset</button></span></figcaption></figure>
 </section>
 <section class="shell section" id="writing" aria-labelledby="writing-heading">
   <div class="section-header"><h2 id="writing-heading">Writing<span>.</span></h2><p>Notes on engineering and ideas.</p></div>

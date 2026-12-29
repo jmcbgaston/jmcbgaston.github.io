@@ -29,3 +29,5 @@ The original **Eustochia** scene (good aim, from Greek εὐστοχία) portra
 The traveler has four poses on the same mountain ridge: cooking at dawn, standing by day, resting by the fire at dusk, and sleeping beside the cold campfire at night.
 
 The three solar moods show a full sun with a soft corona; night shows a crescent moon. The hover/focus cycle stays in a fixed position in every mood.
+
+The local clock includes seconds and the visitor’s short local timezone. A small Reset button appears only when the current mood differs from the local-time mood; reset clears the session preview.

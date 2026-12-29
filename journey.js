@@ -4,6 +4,7 @@
   const moods = ["dawn", "day", "dusk", "night"];
   const names = { dawn: "Dawn", day: "Day", dusk: "Dusk", night: "Night" };
   const titles = { dawn: "Before the Light", day: "Winterlight", dusk: "The Violet Hour", night: "After the Storm" };
+  const sceneDescriptions = { dawn: "The dark-armored wanderer kneels beside a small cooking fire on a mountain ridge.", day: "The dark-armored wanderer stands with a broad sword above a valley of distant ruins.", dusk: "The wanderer sits beside a small campfire in the twilight.", night: "The wanderer sleeps beneath a cloak beside the cold campfire." };
   const boundaries = [5, 8, 17, 20];
   const storageKey = "jg-mood-preview";
   const root = document.documentElement;
@@ -53,6 +54,9 @@
     });
     document.querySelectorAll("[data-mood-title], #horizon-title").forEach(node => {
       if (node.textContent !== titles[mood]) node.textContent = titles[mood];
+    });
+    document.querySelectorAll("#horizon-desc").forEach(node => {
+      if (node.textContent !== sceneDescriptions[mood]) node.textContent = sceneDescriptions[mood];
     });
     document.querySelectorAll("[data-mood-label]").forEach(node => {
       const text = current;

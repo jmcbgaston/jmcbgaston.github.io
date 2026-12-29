@@ -137,3 +137,26 @@ body{background-image:radial-gradient(ellipse 70% 30rem at 85% 0%,color-mix(in s
 .horizon-art .trail{fill:var(--snow)}
 .horizon-art .trail-detail{stroke:var(--water-lines)}
 @media(max-width:480px){.scene-time,.scene-title{display:flex;gap:.24rem}.scene-time{max-width:44%}.scene-title{max-width:54%}.identity-icon{width:29px;height:29px}.influence-focus{padding-left:calc(29px + .65rem)}}
+
+/* One pose is visible at a time. The same ridge and terrain remain fixed. */
+.horizon-art .wanderer-pose{opacity:0;pointer-events:none}
+:root:not([data-mood]) .horizon-art .pose-night,
+:root[data-mood="dawn"] .horizon-art .pose-dawn,
+:root[data-mood="day"] .horizon-art .pose-day,
+:root[data-mood="dusk"] .horizon-art .pose-dusk,
+:root[data-mood="night"] .horizon-art .pose-night{opacity:1}
+.theme-ready .horizon-art .wanderer-pose{transition:opacity .35s ease}
+@media(prefers-reduced-motion:reduce){.theme-ready .horizon-art .wanderer-pose{transition:none!important}}
+
+/* Sun and crescent moon are genuinely different forms. Keep the hidden-on-hover
+   button centered on the visible illuminated crescent when night is selected. */
+.horizon-art .celestial-sun,.horizon-art .celestial-moon{opacity:0;pointer-events:none}
+:root:not([data-mood]) .horizon-art .celestial-moon,
+:root[data-mood="night"] .horizon-art .celestial-moon,
+:root[data-mood="dawn"] .horizon-art .celestial-sun,
+:root[data-mood="day"] .horizon-art .celestial-sun,
+:root[data-mood="dusk"] .horizon-art .celestial-sun{opacity:1}
+:root[data-mood="night"] .hero-art .mood-toggle{left:54%;top:34%}
+@media(max-width:780px){:root[data-mood="night"] .hero-art .mood-toggle{top:25.3%}}
+.theme-ready .horizon-art .celestial-sun,.theme-ready .horizon-art .celestial-moon{transition:opacity .55s ease}
+@media(prefers-reduced-motion:reduce){.theme-ready .horizon-art .celestial-sun,.theme-ready .horizon-art .celestial-moon{transition:none!important}}

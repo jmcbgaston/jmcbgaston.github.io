@@ -1,7 +1,7 @@
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const vm=require("node:vm");
-const code=fs.readFileSync("theme-v3.js","utf8");
+const code=fs.readFileSync("journey.js","utf8");
 function setup(hour,minute=0,second=0,storage=new Map(),blocked=false){
   let now=new Date(2026,11,29,hour,minute,second).getTime(), timer, delay;
   class Clock extends Date {
@@ -10,9 +10,9 @@ function setup(hour,minute=0,second=0,storage=new Map(),blocked=false){
   const handler={},attrs={},listeners={};
   const root={dataset:{},classList:{add(){}}};
   const button={hidden:true,addEventListener:(e,f)=>handler[e]=f,getAttribute:k=>attrs[k],setAttribute:(k,v)=>attrs[k]=v};
-  const caption={textContent:""}, title={textContent:""}, clockNode={textContent:"",getAttribute:k=>attrs["clock-"+k],setAttribute:(k,v)=>attrs["clock-"+k]=v};
+  const caption={textContent:""}, title={textContent:""}, description={textContent:""}, clockNode={textContent:"",getAttribute:k=>attrs["clock-"+k],setAttribute:(k,v)=>attrs["clock-"+k]=v};
   const doc={documentElement:root,readyState:"loading",visibilityState:"visible",
-    querySelectorAll:q=>q==="[data-mood-cycle]"?[button]:q==="[data-mood-label]"?[caption]:q==="[data-mood-title], #horizon-title"?[title]:q==="[data-local-clock]"?[clockNode]:[],
+    querySelectorAll:q=>q==="[data-mood-cycle]"?[button]:q==="[data-mood-label]"?[caption]:q==="[data-mood-title], #horizon-title"?[title]:q==="[data-local-clock]"?[clockNode]:q==="#horizon-desc"?[description]:[],
     addEventListener:(e,f)=>listeners[e]=f};
   const store={
     getItem:k=>{if(blocked)throw Error("blocked");return storage.get(k);},
@@ -24,7 +24,7 @@ function setup(hour,minute=0,second=0,storage=new Map(),blocked=false){
   // First application occurs before content is ready, before the stylesheet.
   assert.ok(root.dataset.mood);
   listeners.DOMContentLoaded();
-  return {root,button,caption,title,clockNode,attrs,storage,handler,listeners,
+  return {root,button,caption,title,description,clockNode,attrs,storage,handler,listeners,
     getDelay:()=>delay,clock:(h,m=0,s=0)=>{now=new Date(2026,11,29,h,m,s).getTime();timer();}};
 }
 for(const [h,m,expected] of [[0,0,"night"],[4,59,"night"],[5,0,"dawn"],[7,59,"dawn"],[8,0,"day"],[16,59,"day"],[17,0,"dusk"],[19,59,"dusk"],[20,0,"night"],[23,59,"night"]]){
@@ -68,3 +68,5 @@ assert.match(blocked.attrs["aria-label"],/preview/);
 console.log("Local-clock boundaries, preview cycle, auto restoration, session reuse, and unavailable-storage fallback passed.");
 
 const clockTest=setup(12,17,19);assert.equal(clockTest.getDelay(),41000);const oldText=clockTest.clockNode.textContent;clockTest.clock(12,18);assert.notEqual(clockTest.clockNode.textContent,oldText);clockTest.handler.click();assert.equal(clockTest.root.dataset.moodMode,"preview");clockTest.clock(12,19);assert.equal(clockTest.root.dataset.moodMode,"preview");assert.ok(clockTest.clockNode.textContent);console.log("Live clock refresh and manual preview independence passed.");
+
+const story=setup(8);assert.match(story.description.textContent,/stands/);story.handler.click();assert.match(story.description.textContent,/sits/);story.handler.click();assert.match(story.description.textContent,/sleeps/);story.handler.click();assert.match(story.description.textContent,/cooking/);console.log("Four distinct story descriptions follow the actual mood.");

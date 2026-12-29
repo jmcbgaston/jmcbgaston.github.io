@@ -25,3 +25,7 @@ The portfolio uses the explicitly curated `_data/projects.yml` and `_data/influe
 The scene title changes with each mood. The celestial preview control appears on hovering or keyboard focus on pointer devices and remains visible on touch devices.
 
 The original **Eustochia** scene (good aim, from Greek εὐστοχία) portrays a solitary armored wanderer with a symbolic celestial mark and fictional ancient mountain ruins. It is a fresh vector composition, not a game screenshot. The small live clock displays browser-local time and remains independent of the mood preview.
+
+The traveler has four poses on the same mountain ridge: cooking at dawn, standing by day, resting by the fire at dusk, and sleeping beside the cold campfire at night.
+
+The three solar moods show a full sun with a soft corona; night shows a crescent moon. The hover/focus cycle follows the illuminated disc.

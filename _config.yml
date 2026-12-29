@@ -1,0 +1,17 @@
+title: Jose Gaston
+description: Writing, software, and the craft of building.
+url: "https://jmcbgaston.github.io"
+baseurl: ""
+markdown: kramdown
+permalink: /writing/:title/
+plugins:
+  - jekyll-feed
+exclude:
+  - README.md
+  - tests
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post

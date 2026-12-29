@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 from html.parser import HTMLParser
 from xml.etree import ElementTree as ET
-css=Path('journey.css').read_text()
+css=Path('journey-v2.css').read_text()
 palette={}
 def props(s):return dict(re.findall(r'(--[a-z-]+):\s*(#[0-9a-fA-F]{3,8})',s))
 for rule in re.findall(r'(?:^|\n):root\{([^}]+)\}',css):palette.update(props(rule))
@@ -74,3 +74,6 @@ assert "crescent-mask" in svg and "celestial-moon" in svg and "celestial-sun" in
 assert 'data-mood="night"] .horizon-art .celestial-moon' in css
 assert 'data-mood="day"] .horizon-art .celestial-sun' in css
 print("Sun and moon visibility and crescent shape rules passed.")
+
+assert not re.search(r'\[data-mood="[^"]+"\]\s+\.hero-art\s+\.mood-toggle\{[^}]*(?:left|top|right|bottom):',css), 'Mood-specific button position found' 
+print('Celestial control position stays fixed across moods.')

@@ -24,4 +24,4 @@ Transitions respect the system's reduced-motion preference.
 The portfolio uses the explicitly curated `_data/projects.yml` and `_data/influences.yml` lists. A private project shows a text lock badge but no destination. Only include public-facing details there; never put a private URL or internal material into the public repository.
 The scene title changes with each mood. The celestial preview control appears on hovering or keyboard focus on pointer devices and remains visible on touch devices.
 
-The original **Eustochia** scene (good aim, from Greek εὐστοχία) portrays a solitary archer with a symbolic celestial mark and fictional Hellenic ruins. It is a fresh vector composition, not a game screenshot. The small live clock displays browser-local time and remains independent of the mood preview.
+The original **Eustochia** scene (good aim, from Greek εὐστοχία) portrays a solitary armored wanderer with a symbolic celestial mark and fictional ancient mountain ruins. It is a fresh vector composition, not a game screenshot. The small live clock displays browser-local time and remains independent of the mood preview.

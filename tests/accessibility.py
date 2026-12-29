@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 from html.parser import HTMLParser
 from xml.etree import ElementTree as ET
-css=Path('journey-v5.css').read_text()
+css=Path('journey-v6.css').read_text()
 palette={}
 def props(s):return dict(re.findall(r'(--[a-z-]+):\s*(#[0-9a-fA-F]{3,8})',s))
 for rule in re.findall(r'(?:^|\n):root\{([^}]+)\}',css):palette.update(props(rule))
@@ -41,7 +41,7 @@ class Inspect(HTMLParser):
 for source in ('index.html','_layouts/post.html'):
  page=Path(source).read_text();parser=Inspect();parser.feed(page)
  assert parser.external and parser.buttons==1,source
- assert page.index('/journey-clock.js')<page.index('/journey-v5.css'),source
+ assert page.index('/journey-clock.js')<page.index('/journey-v6.css'),source
 assert 'prefers-reduced-motion:reduce' in css
 assert '.mood-toggle:focus-visible' in css
 assert '.mood-toggle[hidden]{display:none}' in css
@@ -91,3 +91,6 @@ for source in ('index.html','_layouts/post.html'):
 assert '.ai-easter-egg:hover .ai-credit-note' in css and '.ai-easter-egg[open] .ai-credit-note' in css
 assert 'cursive' in css and '.ai-credit-note{transition:none!important}' in css
 print('Handwritten credit hover, focus and native tap toggle present.')
+
+assert 'font-family:"Site Handwritten"' in css and 'data:font/ttf;base64,' in css
+assert Path('licenses/Caveat-OFL.txt').read_text().startswith('Copyright 2014 The Caveat Project Authors')

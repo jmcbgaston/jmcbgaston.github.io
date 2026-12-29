@@ -96,7 +96,7 @@ body{background-image:radial-gradient(ellipse 70% 30rem at 85% 0%,color-mix(in s
 .scene-title{color:var(--muted);text-transform:uppercase}
 @media(hover:hover) and (pointer:fine){
   .hero-art .mood-toggle{opacity:0;pointer-events:none;transition:opacity .22s,background-color .22s,border-color .22s,color .22s}
-  .hero-art .frame:hover .mood-toggle,.hero-art .frame:focus-within .mood-toggle,.hero-art .mood-toggle:focus-visible{opacity:1;pointer-events:auto}
+  .hero-art .frame:hover .mood-toggle,.hero-art .mood-toggle:focus-visible{opacity:1;pointer-events:auto}
 }
 .project-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem;margin:1.5rem 0 1.7rem}
 .project-card{max-width:680px;display:flex;flex-direction:column;align-items:flex-start;gap:.6rem;padding:1.5rem 1.6rem;border:1px solid var(--line);border-radius:23px;background:var(--surface);background:color-mix(in srgb,var(--surface) 64%,transparent);-webkit-backdrop-filter:blur(12px) saturate(125%);backdrop-filter:blur(12px) saturate(125%)}

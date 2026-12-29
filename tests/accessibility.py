@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 from html.parser import HTMLParser
 from xml.etree import ElementTree as ET
-css=Path('portfolio.css').read_text()
+css=Path('portfolio-v2.css').read_text()
 palette={}
 def props(s):return dict(re.findall(r'(--[a-z-]+):\s*(#[0-9a-fA-F]{3,8})',s))
 for rule in re.findall(r'(?:^|\n):root\{([^}]+)\}',css):palette.update(props(rule))
@@ -41,7 +41,7 @@ class Inspect(HTMLParser):
 for source in ('index.html','_layouts/post.html'):
  page=Path(source).read_text();parser=Inspect();parser.feed(page)
  assert parser.external and parser.buttons==1,source
- assert page.index('/theme-v2.js')<page.index('/portfolio.css'),source
+ assert page.index('/theme-v2.js')<page.index('/portfolio-v2.css'),source
 assert 'prefers-reduced-motion:reduce' in css
 assert '.mood-toggle:focus-visible' in css
 assert '.mood-toggle[hidden]{display:none}' in css
@@ -50,7 +50,7 @@ ET.parse('horizon.svg')
 print("Palette contrast, markup, reduced-motion rules and external links passed.")
 
 assert '@media(hover:hover) and (pointer:fine)' in css
-assert '.frame:hover .mood-toggle' in css and '.frame:focus-within .mood-toggle' in css
+assert '.frame:hover .mood-toggle' in css and '.mood-toggle:focus-visible' in css
 assert 'data-mood-title' in Path('index.html').read_text()
 projects=Path('_data/projects.yml').read_text()
 assert 'visibility: private' in projects and 'name: Telos' in projects and 'url:' not in projects

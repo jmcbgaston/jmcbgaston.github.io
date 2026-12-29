@@ -33,26 +33,38 @@
 <path d="M35 1100C63 1042 104 1006 147 977 202 940 230 911 192 880 151 846 157 828 194 810 223 796 216 787 188 772 160 758 131 748 105 723L109 726C139 748 168 755 195 767 232 784 237 799 203 822 174 840 177 847 213 878 260 920 219 955 168 996 127 1030 89 1066 79 1100Z" fill="var(--snow,#b5c8e9)" opacity=".20"/>
 <path d="M147 751 187 744 235 762 264 768 312 779 365 779 394 796" stroke="var(--snow,#b5c8e9)" opacity=".15" stroke-width="2.4" fill="none"/>
 <g fill="var(--water-lines,#7b9abf)" opacity=".28"><path d="M62 1041l9-3 6 2-10 4zM112 998l7-2 4 2-7 3zM188 934l9-3 3 3-8 2zM202 875l5-2 4 3-5 1zM190 824l6-1 3 2-6 2z"/></g>
-<!-- Eustochia: an original armored wanderer, resting a very broad sword over the shoulder. -->
+<!-- Eustochia: original lean, angular armored wanderer, viewed in three-quarter profile.
+     The proportion of the body and long cloak keep the silhouette readable at a small size. -->
 <g transform="translate(333 786) scale(1.04)" stroke-linecap="round" stroke-linejoin="round">
- <ellipse cx="0" cy="3" rx="40" ry="5" fill="#09101c" opacity=".36"/>
- <!-- weathered cloak and shadow -->
- <path d="M-18-103-42-87-47-61-72-30-40-37-53-11-26-22-16-5-8-50 6-86Z" fill="#101a2c" stroke="#182640" stroke-width="1.5"/>
- <!-- broad sword silhouette across back, with a restrained highlight -->
- <path d="M9-96-77-163-91-167-93-154-17-85Z" fill="#131c2d" stroke="#0b111d" stroke-width="2"/>
- <path d="M-89-163-7-99" stroke="#7b90a7" stroke-width="2.5" opacity=".65"/>
- <path d="M-15-84 11-110M0-93l22 17" stroke="#121b2b" stroke-width="5"/>
- <!-- armored legs and boots -->
- <path d="M-15-48-20-28-25-4  -11-4 -5-25 4-46M8-45 15-24 25-4 12-4 5-26-2-44Z" fill="#101827" stroke="#0b1221" stroke-width="2"/>
- <path d="M-24-3h14l-3 6h-24zM12-3h15l10 5H13z" fill="#0c1424"/>
- <!-- broad, layered plate armor and shoulder silhouette -->
- <path d="M-15-102-27-90-25-68-16-44-4-37 15-46 20-71 16-91 4-101Z" fill="#152033" stroke="#0b1221" stroke-width="2"/>
- <path d="M-24-91-10-98 1-89-7-76-27-76Z" fill="#26364d" stroke="#101a2a" stroke-width="2"/>
- <path d="M12-90 25-87 32-72 16-66 8-77Z" fill="#24344b" stroke="#0e1726" stroke-width="2"/>
- <path d="M23-81 34-72 30-58 18-61" fill="none" stroke="#131d2c" stroke-width="9"/>
- <path d="M-14-55 14-55M-13-70 11-70M-8-86 3-74" fill="none" stroke="#7890a9" stroke-width="2" opacity=".35"/>
- <path d="M-8-122 5-125 15-115 10-103 0-99-11-110-14-115Z" fill="#101a2a" stroke="#0b1221" stroke-width="1.5"/>
- <path d="M-9-120 4-122 13-115M7-112l7 1" stroke="#8598ad" stroke-width="1.6" opacity=".65" fill="none"/>
+ <ellipse cx="0" cy="2" rx="35" ry="4" fill="#09101c" opacity=".32"/>
+ <!-- Broad blade resting across the far shoulder, with a blunt, asymmetrically faceted tip. -->
+ <path d="M6-122-91-191-100-193-103-182-9-110Z" fill="#121c2b" stroke="#0a111d" stroke-width="1.8"/>
+ <path d="M-100-189-4-119" fill="none" stroke="#8395aa" stroke-width="1.8" opacity=".67"/>
+ <path d="M-12-112 2-128M0-118l22 15" stroke="#0b1320" stroke-width="4.5"/>
+ <!-- trailing cloak, anchored at collar, folds carried by the wind -->
+ <path d="M-11-136-28-128-42-105-52-79-78-51-65-54-88-29-60-38-64-20-43-33-49-11-23-37-17-71 4-124Z" fill="#0c1421" stroke="#0b1320" stroke-width="1.4"/>
+ <path d="M-15-128-34-96-45-73-63-52M-9-123-23-89-30-56-44-34M-22-115-34-77-48-47" fill="none" stroke="#35485e" stroke-width="1.9" opacity=".52"/>
+ <!-- Long legs set into the terrain, segmented greaves, flat weight-bearing boots. -->
+ <path d="M-13-65-22-37-24-7-13-5-9-30 1-55 12-30 20-6 31-5 24-36 17-65Z" fill="#111b2a" stroke="#080f19" stroke-width="1.7"/>
+ <path d="M-23-7-13-7-11 1H-34l3-4zM20-7 30-7 40-1 39 1H18z" fill="#0b1321"/>
+ <path d="M-18-38-10-37-12-13M11-37 21-39 26-14" fill="none" stroke="#617389" stroke-width="1.6" opacity=".50"/>
+ <path d="M-22-38-17-45-10-39-13-32zM12-39 18-46 24-39 23-33z" fill="#28384d" stroke="#101a28" stroke-width="1.2"/>
+ <!-- Long, tapered cuirass, sharp pauldrons, belt and pointed tassets. -->
+ <path d="M-12-133-26-123-23-109-12-92-9-76-16-64-2-58 13-65 10-78 16-99 25-117 15-130Z" fill="#162236" stroke="#0b1421" stroke-width="1.7"/>
+ <path d="M-25-124-16-132-1-124-7-115-26-112-33-117Z" fill="#293b53" stroke="#0c1522" stroke-width="1.5"/>
+ <path d="M14-130 28-123 33-112 23-106 13-115 7-122Z" fill="#25364f" stroke="#0a1423" stroke-width="1.6"/>
+ <path d="M-14-118 0-108 15-119M-10-102 0-96 10-103M-9-91 10-91M-8-78 11-78" fill="none" stroke="#6d8098" opacity=".54" stroke-width="1.7"/>
+ <path d="M-15-73 13-73 15-67-14-66Z" fill="#0a1422"/>
+ <path d="M-14-64-19-52-3-55 2-63M9-64 16-64 24-51 9-54Z" fill="#1d2d42" stroke="#0a1422" stroke-width="1.3"/>
+ <!-- Right arm lowered, left gauntlet supporting the sword grip instead of a rounded fist at the waist. -->
+ <path d="M28-114 31-98 24-87 18-72" fill="none" stroke="#111c2c" stroke-width="7.8"/>
+ <path d="M29-100 30-91 24-82" fill="none" stroke="#62768c" stroke-width="1.6" opacity=".54"/>
+ <path d="M-24-116-17-104 1-106 19-105" fill="none" stroke="#111b2b" stroke-width="6.5"/>
+ <path d="M-22-115-15-107 1-109" stroke="#6e8098" stroke-width="1.6" fill="none" opacity=".48"/>
+ <!-- Narrow, angular helm and raised collar; a subtle facing-right profile. -->
+ <path d="M-7-149-9-143-6-133 5-130 11-135 16-142 10-151 1-154Z" fill="#101a29" stroke="#09111d" stroke-width="1.5"/>
+ <path d="M-5-148 2-151 10-148 15-142 6-140" fill="none" stroke="#8193a9" stroke-width="1.5" opacity=".68"/>
+ <path d="M-13-137-9-129 5-125 14-130 13-137 5-133-3-134Z" fill="#0b1421"/>
 </g>
 <rect width="1000" height="1100" filter="url(#grain)" opacity=".085" style="mix-blend-mode:soft-light"/>
 </svg>

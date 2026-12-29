@@ -121,3 +121,19 @@ body{background-image:radial-gradient(ellipse 70% 30rem at 85% 0%,color-mix(in s
  .project-card{padding:1.25rem}
 }
 @media(prefers-reduced-motion:reduce){.hero-art .mood-toggle{transition:none!important}}
+
+/* Curated visual identity and the quiet local clock. */
+.scene-title,.scene-time{display:flex;align-items:baseline;gap:.35rem;flex-wrap:wrap}
+.scene-series{color:var(--accent);font-weight:650}
+.scene-time{justify-content:flex-end;text-align:right}
+.scene-time time{color:var(--text);font-weight:650;font-variant-numeric:tabular-nums}
+.scene-time [data-mood-label]{color:var(--muted)}
+.scene-divider{color:var(--muted)}
+.project-identity{display:flex;align-items:center;gap:.75rem;margin-top:.3rem}
+.project-identity img{border-radius:12px;flex:none}
+.project-identity h3{margin:0}
+.influence-name{display:flex;align-items:center;gap:.65rem}
+.identity-icon{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:50%;font-size:.68rem;letter-spacing:.04em;font-weight:650;color:var(--accent);background:var(--surface);border:1px solid var(--line)}
+.horizon-art .trail{fill:var(--snow)}
+.horizon-art .trail-detail{stroke:var(--water-lines)}
+@media(max-width:480px){.scene-time,.scene-title{display:flex;gap:.24rem}.scene-time{max-width:44%}.scene-title{max-width:54%}.identity-icon{width:29px;height:29px}.influence-focus{padding-left:calc(29px + .65rem)}}

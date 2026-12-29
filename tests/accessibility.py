@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 from html.parser import HTMLParser
 from xml.etree import ElementTree as ET
-css=Path('portfolio-v2.css').read_text()
+css=Path('eustochia.css').read_text()
 palette={}
 def props(s):return dict(re.findall(r'(--[a-z-]+):\s*(#[0-9a-fA-F]{3,8})',s))
 for rule in re.findall(r'(?:^|\n):root\{([^}]+)\}',css):palette.update(props(rule))
@@ -41,12 +41,12 @@ class Inspect(HTMLParser):
 for source in ('index.html','_layouts/post.html'):
  page=Path(source).read_text();parser=Inspect();parser.feed(page)
  assert parser.external and parser.buttons==1,source
- assert page.index('/theme-v2.js')<page.index('/portfolio-v2.css'),source
+ assert page.index('/theme-v3.js')<page.index('/eustochia.css'),source
 assert 'prefers-reduced-motion:reduce' in css
 assert '.mood-toggle:focus-visible' in css
 assert '.mood-toggle[hidden]{display:none}' in css
-assert 'include_relative horizon.svg' in Path('index.html').read_text()
-ET.parse('horizon.svg')
+assert 'include_relative eustochia.svg' in Path('index.html').read_text()
+ET.parse('eustochia.svg')
 print("Palette contrast, markup, reduced-motion rules and external links passed.")
 
 assert '@media(hover:hover) and (pointer:fine)' in css
@@ -57,3 +57,9 @@ assert 'visibility: private' in projects and 'name: Telos' in projects and 'url:
 assert 'project.visibility == "public" and project.url' in Path('index.html').read_text()
 assert 'site.data.influences' in Path('index.html').read_text()
 print("Hover/focus, scene titles, private project safety and influence list passed.")
+
+assert "data-local-clock" in Path("index.html").read_text()
+assert "visual-inspiration" in Path("index.html").read_text() and "Outside of software" not in Path("index.html").read_text()
+assert Path("telos-mark.svg").exists()
+ET.parse("telos-mark.svg")
+print("Original Greek-themed scene, visual inspiration and clock markup passed.")

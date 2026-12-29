@@ -1,4 +1,5 @@
 - name: Telos
   description: A local-first workspace for turning project intent into verifiable outcomes.
+  mark: /telos-mark.svg
   visibility: private
   status: Active

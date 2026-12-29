@@ -32,7 +32,8 @@
     if (node.getAttribute(name) !== value) node.setAttribute(name, value);
   }
   function apply() {
-    const actual = clockMood();
+    const now = new Date();
+    const actual = clockMood(now);
     const mood = manual || actual;
     root.dataset.mood = mood;
     root.dataset.moodMode = manual ? "preview" : "auto";
@@ -44,6 +45,11 @@
       button.hidden = false;
       setAttributeIfChanged(button, "aria-label", label);
       setAttributeIfChanged(button, "title", current + " · Next: " + (next ? names[next] : "Auto"));
+    });
+    document.querySelectorAll("[data-local-clock]").forEach(node => {
+      const text = now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+      if (node.textContent !== text) node.textContent = text;
+      setAttributeIfChanged(node, "datetime", now.toISOString());
     });
     document.querySelectorAll("[data-mood-title], #horizon-title").forEach(node => {
       if (node.textContent !== titles[mood]) node.textContent = titles[mood];
@@ -68,7 +74,8 @@
       }
     }
     // Respond at local boundaries, and notice clock/timezone changes within a minute.
-    const delay = Math.min(60000, Math.min(...upcoming) - now.getTime());
+    const nextMinute = 60000 - (now.getTime() % 60000);
+    const delay = Math.min(nextMinute, Math.min(...upcoming) - now.getTime());
     timer = setTimeout(update, Math.max(20, delay));
   }
   // Executed synchronously in the head, before the first paint.

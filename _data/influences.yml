@@ -1,15 +1,20 @@
 - name: Lauren Tan
+  initials: LT
   focus: Design principles & agentic engineering
   url: https://x.com/poteto
 - name: Boris Cherny
+  initials: BC
   focus: Software & AI-assisted development
   url: https://borischerny.com/
 - name: Matt Pocock
+  initials: MP
   focus: Practical AI engineering
   url: https://www.aihero.dev/
 - name: Addy Osmani
+  initials: AO
   focus: Developer experience & engineering judgment
   url: https://addyosmani.com/
 - name: Tejas Kumar
+  initials: TK
   focus: Agents & harness design
   url: https://tej.as/talks/ai-engineer-europe-2026

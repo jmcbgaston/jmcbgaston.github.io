@@ -8,4 +8,14 @@ Enable GitHub Pages from the default branch, root folder. GitHub builds Jekyll a
 Keep drafts private. Add only author-approved Markdown in `_posts/YYYY-MM-DD-title.md`, with YAML front matter containing title and description. The layout and archive are automatic. Do not commit private project content, third-party images without suitable rights, or unpublished drafts.
 
 ## Design
-Original geometric horizon illustration. Uno Noir is linked as an artistic inspiration, not an asset source.
+Original geometric horizon illustration with fictional distant ruins and atmospheric light. Uno Noir’s Elden Ring virtual photography is a linked artistic inspiration, not an asset source; no third-party artwork is reproduced.
+
+## Time-of-day design
+The site follows each visitor's local clock: dawn (05:00–08:00), day
+(08:00–17:00), dusk (17:00–20:00), and night (20:00–05:00). The original
+horizon and Deep Winter palette shift together. The circular control on the
+celestial disc cycles preview moods before returning to automatic mode.
+Preview choices live only in the current browser tab's session storage;
+automatic mode is the default. The local clock never leaves the browser.
+The article layout uses the same themes and has an equivalent control.
+Transitions respect the system's reduced-motion preference.

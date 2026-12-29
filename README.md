@@ -19,3 +19,7 @@ Preview choices live only in the current browser tab's session storage;
 automatic mode is the default. The local clock never leaves the browser.
 The article layout uses the same themes and has an equivalent control.
 Transitions respect the system's reduced-motion preference.
+
+## Projects and influences
+The portfolio uses the explicitly curated `_data/projects.yml` and `_data/influences.yml` lists. A private project shows a text lock badge but no destination. Only include public-facing details there; never put a private URL or internal material into the public repository.
+The scene title changes with each mood. The celestial preview control appears on hovering or keyboard focus on pointer devices and remains visible on touch devices.

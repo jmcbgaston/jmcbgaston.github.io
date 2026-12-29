@@ -3,6 +3,7 @@
   "use strict";
   const moods = ["dawn", "day", "dusk", "night"];
   const names = { dawn: "Dawn", day: "Day", dusk: "Dusk", night: "Night" };
+  const titles = { dawn: "Before the Light", day: "Winterlight", dusk: "The Violet Hour", night: "After the Storm" };
   const boundaries = [5, 8, 17, 20];
   const storageKey = "jg-mood-preview";
   const root = document.documentElement;
@@ -43,6 +44,9 @@
       button.hidden = false;
       setAttributeIfChanged(button, "aria-label", label);
       setAttributeIfChanged(button, "title", current + " · Next: " + (next ? names[next] : "Auto"));
+    });
+    document.querySelectorAll("[data-mood-title], #horizon-title").forEach(node => {
+      if (node.textContent !== titles[mood]) node.textContent = titles[mood];
     });
     document.querySelectorAll("[data-mood-label]").forEach(node => {
       const text = current;

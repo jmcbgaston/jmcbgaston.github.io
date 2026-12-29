@@ -1,0 +1,4 @@
+- name: Telos
+  description: A local-first workspace for turning project intent into verifiable outcomes.
+  visibility: private
+  status: Active

@@ -90,3 +90,34 @@ body{background-image:radial-gradient(ellipse 70% 30rem at 85% 0%,color-mix(in s
 /* Distant original stone silhouettes respond to the same atmospheric palette. */
 .horizon-art .ruin{fill:color-mix(in srgb,var(--mountain-near) 82%,var(--sky-bottom))}
 .horizon-art .ruin-detail{stroke:var(--snow)}
+
+/* The celestial control is discreet on pointer devices, always available on touch,
+   and becomes apparent when focused by a keyboard. */
+.scene-title{color:var(--muted);text-transform:uppercase}
+@media(hover:hover) and (pointer:fine){
+  .hero-art .mood-toggle{opacity:0;pointer-events:none;transition:opacity .22s,background-color .22s,border-color .22s,color .22s}
+  .hero-art .frame:hover .mood-toggle,.hero-art .frame:focus-within .mood-toggle,.hero-art .mood-toggle:focus-visible{opacity:1;pointer-events:auto}
+}
+.project-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem;margin:1.5rem 0 1.7rem}
+.project-card{max-width:680px;display:flex;flex-direction:column;align-items:flex-start;gap:.6rem;padding:1.5rem 1.6rem;border:1px solid var(--line);border-radius:23px;background:var(--surface);background:color-mix(in srgb,var(--surface) 64%,transparent);-webkit-backdrop-filter:blur(12px) saturate(125%);backdrop-filter:blur(12px) saturate(125%)}
+.project-meta{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;font-size:.81rem;color:var(--muted);line-height:1.3}
+.project-status,.project-locked{display:inline-flex;gap:.45rem;align-items:center;font-weight:550}
+.status-indicator{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.project-locked{background:color-mix(in srgb,var(--ink) 35%,transparent);border:1px solid var(--line);border-radius:999px;padding:.32rem .65rem}
+.project-card h3{font-size:1.7rem;letter-spacing:-.045em;line-height:1.15;margin:.45rem 0 0}
+.project-card p{color:var(--muted);max-width:38rem;margin:0}
+.influence-list{list-style:none;padding:0;margin:1.5rem 0 0}
+.influence-list li{border-bottom:1px solid var(--line)}
+.influence-list li:last-child{border-bottom:0}
+.influence-list a{display:grid;grid-template-columns:minmax(130px,1fr) minmax(150px,1.4fr) auto;align-items:center;gap:1rem;padding:.85rem .4rem;font-weight:600;border-radius:12px}
+.influence-list a:hover{background:color-mix(in srgb,var(--surface) 75%,transparent);padding-inline:.7rem}
+.influence-focus{font-size:.9rem;font-weight:400;color:var(--muted)}
+.influence-list svg{color:var(--muted)}
+@media(max-width:480px){
+ .masthead nav{gap:.6rem;padding:.28rem .55rem;font-size:.8rem;flex-wrap:wrap;justify-content:flex-end}
+ .masthead nav .mood-toggle{width:44px;min-width:44px;height:44px;min-height:44px}
+ .influence-list a{grid-template-columns:1fr auto;gap:.15rem .7rem;padding:.85rem .35rem}
+ .influence-focus{grid-column:1;grid-row:2;font-size:.85rem}.influence-list svg{grid-column:2;grid-row:1/3}
+ .project-card{padding:1.25rem}
+}
+@media(prefers-reduced-motion:reduce){.hero-art .mood-toggle{transition:none!important}}

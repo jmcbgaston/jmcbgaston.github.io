@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 from html.parser import HTMLParser
 from xml.etree import ElementTree as ET
-css=Path('journey-v3.css').read_text()
+css=Path('journey-v4.css').read_text()
 palette={}
 def props(s):return dict(re.findall(r'(--[a-z-]+):\s*(#[0-9a-fA-F]{3,8})',s))
 for rule in re.findall(r'(?:^|\n):root\{([^}]+)\}',css):palette.update(props(rule))
@@ -41,7 +41,7 @@ class Inspect(HTMLParser):
 for source in ('index.html','_layouts/post.html'):
  page=Path(source).read_text();parser=Inspect();parser.feed(page)
  assert parser.external and parser.buttons==1,source
- assert page.index('/journey-clock.js')<page.index('/journey-v3.css'),source
+ assert page.index('/journey-clock.js')<page.index('/journey-v4.css'),source
 assert 'prefers-reduced-motion:reduce' in css
 assert '.mood-toggle:focus-visible' in css
 assert '.mood-toggle[hidden]{display:none}' in css
@@ -82,3 +82,12 @@ assert '[data-mood-reset]' in Path('journey-clock.js').read_text()
 assert '.mood-reset[hidden]{display:none!important}' in css
 assert 'data-mood-reset hidden' in Path('index.html').read_text()
 print('Accessible reset control present and hidden by default.')
+
+for source in ('index.html','_layouts/post.html'):
+ page=Path(source).read_text()
+ assert 'Yes, I was built with AI - and proud of it' in page
+ assert 'class="ai-easter-egg"' in page and 'aria-describedby="ai-credit-note"' in page
+ assert 'id="ai-credit-note"' in page
+assert '.ai-easter-egg:hover .ai-credit-note' in css and '.ai-easter-egg[open] .ai-credit-note' in css
+assert 'cursive' in css and '.ai-credit-note{transition:none!important}' in css
+print('Handwritten credit hover, focus and native tap toggle present.')

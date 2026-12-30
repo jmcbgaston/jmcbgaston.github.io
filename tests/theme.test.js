@@ -1,7 +1,7 @@
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const vm=require("node:vm");
-const code=fs.readFileSync("journey-clock.js","utf8");
+const code=fs.readFileSync("journey-clock-v2.js","utf8");
 function setup(hour,minute=0,second=0,storage=new Map(),blocked=false){
   let now=new Date(2026,11,29,hour,minute,second).getTime(), timer, delay;
   class Clock extends Date {
@@ -73,3 +73,4 @@ const clockTest=setup(12,17,19);assert.equal(clockTest.getDelay(),1000);const ol
 const story=setup(8);assert.match(story.description.textContent,/stands/);story.handler.click();assert.match(story.description.textContent,/sits/);story.handler.click();assert.match(story.description.textContent,/sleeps/);story.handler.click();assert.match(story.description.textContent,/cooking/);console.log("Four distinct story descriptions follow the actual mood.");
 
 const resetTest=setup(12);assert.equal(resetTest.reset.hidden,true);resetTest.handler.click();assert.equal(resetTest.reset.hidden,false);assert.equal(resetTest.root.dataset.moodMode,"preview");resetTest.handler.reset();assert.equal(resetTest.root.dataset.moodMode,"auto");assert.equal(resetTest.root.dataset.mood,"day");assert.equal(resetTest.reset.hidden,true);assert.equal(resetTest.storage.size,0);console.log("Reset appears only when preview differs and restores automatic.");
+

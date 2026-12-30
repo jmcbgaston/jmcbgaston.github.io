@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 from html.parser import HTMLParser
 from xml.etree import ElementTree as ET
-css=Path('journey-v8.css').read_text()
+css=Path('journey-v9.css').read_text()
 palette={}
 def props(s):return dict(re.findall(r'(--[a-z-]+):\s*(#[0-9a-fA-F]{3,8})',s))
 for rule in re.findall(r'(?:^|\n):root\{([^}]+)\}',css):palette.update(props(rule))
@@ -41,7 +41,7 @@ class Inspect(HTMLParser):
 for source in ('index.html','_layouts/post.html'):
  page=Path(source).read_text();parser=Inspect();parser.feed(page)
  assert parser.external and parser.buttons==1,source
- assert page.index('/journey-clock.js')<page.index('/journey-v8.css'),source
+ assert page.index('/journey-clock-v2.js')<page.index('/journey-v9.css'),source
 assert 'prefers-reduced-motion:reduce' in css
 assert '.mood-toggle:focus-visible' in css
 assert '.mood-toggle[hidden]{display:none}' in css
@@ -82,7 +82,7 @@ print("Single stationary orb, four inherited light palettes.")
 assert not re.search(r'\[data-mood="[^"]+"\]\s+\.hero-art\s+\.mood-toggle\{[^}]*(?:left|top|right|bottom):',css), 'Mood-specific button position found' 
 print('Celestial control position stays fixed across moods.')
 
-assert '[data-mood-reset]' in Path('journey-clock.js').read_text()
+assert '[data-mood-reset]' in Path('journey-clock-v2.js').read_text()
 assert '.mood-reset[hidden]{display:none!important}' in css
 assert 'data-mood-reset hidden' in Path('index.html').read_text()
 print('Accessible reset control present and hidden by default.')
@@ -114,4 +114,12 @@ assert 'grid-template-columns:minmax(0,1fr) 52px' in css
 assert 'grid-template-rows:1fr 1fr;gap:.25rem .35rem;height:44px' in css
 assert 'grid-column:2;grid-row:1 / 3' in css
 assert 'min-height:3.65rem' in css
-print("Mobile caption reserves reset track and a stable caption height.")
+print("Every viewport reserves a reset track and stable caption height.")
+
+assert ".masthead .nav-reset-slot{flex:0 0 52px" in css
+assert "nav-reset-slot" in Path("_layouts/post.html").read_text()
+assert ".influence-list a:hover{" in css and "padding-inline" not in re.search(r"\.influence-list a:hover\{([^}]+)\}",css).group(1)
+assert "padding-left" not in re.search(r"\.post-row:hover\{([^}]+)\}",css).group(1)
+print("Stable desktop and article reset slots; hover does not change padding.")
+
+assert "focus?.({ preventScroll: true })" in Path("journey-clock-v2.js").read_text()

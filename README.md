@@ -30,7 +30,10 @@ The traveler has four poses on the same mountain ridge: cooking at dawn, standin
 
 A single stationary luminous orb changes color and glow with the four palettes. The hover/focus cycle stays in a fixed position in every mood.
 
-The local clock includes seconds and the visitor’s short local timezone. A small Reset button appears only when the current mood differs from the local-time mood; reset clears the session preview. The mobile caption reserves its reset slot, keeping the layout steady when the control appears.
+The local clock includes seconds and the visitor’s short local timezone. A small Reset button appears only when the current mood differs from the local-time mood; reset clears the session preview. The caption reserves its reset slot at every width, and the article navigation has its own reserved slot. Hover states never change link padding or row height; Reset returns focus to the cycle control without scrolling.
 
 A discreet, accessible handwritten AI credit appears beside the home hero or article footer on hover, keyboard focus, or tap. It uses a self-contained Caveat subset (SIL OFL 1.1, see licenses/Caveat-OFL.txt) with local cursive fallbacks and no external font requests.
 
+
+## Layout regression
+Run `node tests/theme.test.js` and `python3 tests/accessibility.py`. For a rendered site, `python3 tests/layout.py http://127.0.0.1:4000/` (with Playwright and Chromium installed) checks 12 widths including 529/530/531px, pointer and touch cycling/reset, hover geometry, and scroll stability in a short viewport.

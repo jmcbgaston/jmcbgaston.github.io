@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 from html.parser import HTMLParser
 from xml.etree import ElementTree as ET
-css=Path('journey-v6.css').read_text()
+css=Path('journey-v7.css').read_text()
 palette={}
 def props(s):return dict(re.findall(r'(--[a-z-]+):\s*(#[0-9a-fA-F]{3,8})',s))
 for rule in re.findall(r'(?:^|\n):root\{([^}]+)\}',css):palette.update(props(rule))
@@ -41,7 +41,7 @@ class Inspect(HTMLParser):
 for source in ('index.html','_layouts/post.html'):
  page=Path(source).read_text();parser=Inspect();parser.feed(page)
  assert parser.external and parser.buttons==1,source
- assert page.index('/journey-clock.js')<page.index('/journey-v6.css'),source
+ assert page.index('/journey-clock.js')<page.index('/journey-v7.css'),source
 assert 'prefers-reduced-motion:reduce' in css
 assert '.mood-toggle:focus-visible' in css
 assert '.mood-toggle[hidden]{display:none}' in css
@@ -94,3 +94,12 @@ print('Handwritten credit hover, focus and native tap toggle present.')
 
 assert 'font-family:"Site Handwritten"' in css and 'data:font/ttf;base64,' in css
 assert Path('licenses/Caveat-OFL.txt').read_text().startswith('Copyright 2014 The Caveat Project Authors')
+
+
+# The touch/narrow layout updates artwork color directly, retaining a tiny
+# opacity/transform transition and the existing reduced-motion override.
+assert '@media (max-width:780px), (hover:none) and (pointer:coarse)' in css
+assert '.theme-ready .horizon-art ellipse,.theme-ready .horizon-art g{transition:none}' in css
+assert '.horizon-art rect[filter="url(#grain)"]{display:none}' in css
+assert 'touch-action:manipulation' in css
+print('Mobile theme avoids per-path interpolation and filtered grain.')

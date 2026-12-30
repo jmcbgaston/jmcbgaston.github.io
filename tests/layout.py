@@ -37,6 +37,9 @@ with sync_playwright() as p:
             reduced_motion="reduce",timezone_id="America/Los_Angeles")
         page.goto(URL,wait_until="domcontentloaded")
         page.evaluate("document.fonts.ready")
+        agora=page.locator(".project-card").filter(has_text="Agora")
+        assert agora.count()==1 and agora.locator(".project-locked").inner_text()=="Private"
+        assert agora.locator("a").count()==0, "private project card links out"
         cycle=page.locator("[data-mood-cycle]")
         reset=page.locator("[data-mood-reset]")
         for width in WIDTHS:
@@ -46,6 +49,17 @@ with sync_playwright() as p:
             base=snapshot(page)
             assert base["document"][0]==base["document"][1], (touch,width,"horizontal overflow",base)
             assert reset.is_hidden(), (touch,width,"reset visible initially")
+            header=page.locator(".masthead")
+            height=header.bounding_box()["height"]
+            page.evaluate("scrollTo(0,700)")
+            assert abs(header.bounding_box()["y"])<=1, (touch,width,"masthead not sticky")
+            for name, selector in (("Writing","#writing"),("Projects","#work"),("Influences","#influences")):
+                link=page.get_by_role("navigation",name="Primary").get_by_role("link",name=name)
+                link.tap() if touch else link.click()
+                heading=page.locator(selector+" h2").bounding_box()
+                assert height-1<=heading["y"]<900, (touch,width,name,"anchor hidden by header",heading)
+            page.evaluate("scrollTo(0,0)")
+            assert_stable(base,snapshot(page),(touch,width,"sticky scroll"))
             for n in range(3):
                 if touch:
                     cycle.tap()

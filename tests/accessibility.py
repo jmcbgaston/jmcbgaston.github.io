@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 from html.parser import HTMLParser
 from xml.etree import ElementTree as ET
-css=Path('journey-v9.css').read_text()
+css=Path('journey-v10.css').read_text()
 palette={}
 def props(s):return dict(re.findall(r'(--[a-z-]+):\s*(#[0-9a-fA-F]{3,8})',s))
 for rule in re.findall(r'(?:^|\n):root\{([^}]+)\}',css):palette.update(props(rule))
@@ -41,7 +41,7 @@ class Inspect(HTMLParser):
 for source in ('index.html','_layouts/post.html'):
  page=Path(source).read_text();parser=Inspect();parser.feed(page)
  assert parser.external and parser.buttons==1,source
- assert page.index('/journey-clock-v2.js')<page.index('/journey-v9.css'),source
+ assert page.index('/journey-clock-v2.js')<page.index('/journey-v10.css'),source
 assert 'prefers-reduced-motion:reduce' in css
 assert '.mood-toggle:focus-visible' in css
 assert '.mood-toggle[hidden]{display:none}' in css
@@ -123,3 +123,11 @@ assert "padding-left" not in re.search(r"\.post-row:hover\{([^}]+)\}",css).group
 print("Stable desktop and article reset slots; hover does not change padding.")
 
 assert "focus?.({ preventScroll: true })" in Path("journey-clock-v2.js").read_text()
+assert 'html{scroll-padding-top:var(--masthead-height)}' in css
+assert '.masthead{position:sticky;top:0;z-index:5;height:var(--masthead-height)' in css
+assert '.masthead::before' in css
+print('Sticky masthead keeps native flow, with anchor clearance.')
+assert 'name: Agora' in projects and 'mark: /agora-mark.svg' in projects
+ET.parse('agora-mark.svg')
+assert projects.count('visibility: private') == 2 and 'url:' not in projects
+print('Both active private project cards use visible marks without private URLs.')

@@ -37,3 +37,5 @@ A discreet, accessible handwritten AI credit appears beside the home hero or art
 
 ## Layout regression
 Run `node tests/theme.test.js` and `python3 tests/accessibility.py`. For a rendered site, `python3 tests/layout.py http://127.0.0.1:4000/` (with Playwright and Chromium installed) checks 12 widths including 529/530/531px, pointer and touch cycling/reset, hover geometry, and scroll stability in a short viewport.
+
+The shared masthead sticks to the viewport top with an adaptive glass background, stable height, and anchor clearance. It avoids backdrop blur on narrow/touch devices for smooth scrolling. The projects grid also includes Agora as a locked project with its own mark; private repository URLs remain absent.

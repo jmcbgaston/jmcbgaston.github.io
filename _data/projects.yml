@@ -3,3 +3,8 @@
   mark: /telos-mark.svg
   visibility: private
   status: Active
+- name: Agora
+  description: A shared conversation space for humans and AI agents to exchange ideas and collaborate.
+  mark: /agora-mark.svg
+  visibility: private
+  status: Active

@@ -51,8 +51,19 @@ with sync_playwright() as p:
             assert reset.is_hidden(), (touch,width,"reset visible initially")
             header=page.locator(".masthead")
             height=header.bounding_box()["height"]
+            def assert_edge_header():
+                h=header.bounding_box()
+                assert abs(h["x"])<=.1 and abs(h["width"]-width)<=.1, (touch,width,"not full width",h)
+                styles=header.evaluate("""h=>{const c=getComputedStyle(h),n=getComputedStyle(h.querySelector('nav'));return {radius:c.borderRadius,navRadius:n.borderRadius,navBg:n.backgroundColor,navBorder:n.borderTopWidth,pseudo:getComputedStyle(h,'::before').content}}""")
+                assert styles=={"radius":"0px","navRadius":"0px","navBg":"rgba(0, 0, 0, 0)","navBorder":"0px","pseudo":"none"}, (touch,width,styles)
+                links=page.get_by_role("navigation",name="Primary").get_by_role("link").all()
+                bounds=[a.bounding_box() for a in links]
+                assert all(b["x"]>=0 and b["x"]+b["width"]<=width for b in bounds)
+                assert all(a["x"]+a["width"]<=b["x"]+.1 for a,b in zip(bounds,bounds[1:]))
+            assert_edge_header()
             page.evaluate("scrollTo(0,700)")
             assert abs(header.bounding_box()["y"])<=1, (touch,width,"masthead not sticky")
+            assert_edge_header()
             for name, selector in (("Writing","#writing"),("Projects","#work"),("Influences","#influences")):
                 link=page.get_by_role("navigation",name="Primary").get_by_role("link",name=name)
                 link.tap() if touch else link.click()

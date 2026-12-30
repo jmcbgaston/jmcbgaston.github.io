@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 from html.parser import HTMLParser
 from xml.etree import ElementTree as ET
-css=Path('journey-v7.css').read_text()
+css=Path('journey-v8.css').read_text()
 palette={}
 def props(s):return dict(re.findall(r'(--[a-z-]+):\s*(#[0-9a-fA-F]{3,8})',s))
 for rule in re.findall(r'(?:^|\n):root\{([^}]+)\}',css):palette.update(props(rule))
@@ -41,7 +41,7 @@ class Inspect(HTMLParser):
 for source in ('index.html','_layouts/post.html'):
  page=Path(source).read_text();parser=Inspect();parser.feed(page)
  assert parser.external and parser.buttons==1,source
- assert page.index('/journey-clock.js')<page.index('/journey-v7.css'),source
+ assert page.index('/journey-clock.js')<page.index('/journey-v8.css'),source
 assert 'prefers-reduced-motion:reduce' in css
 assert '.mood-toggle:focus-visible' in css
 assert '.mood-toggle[hidden]{display:none}' in css
@@ -70,10 +70,14 @@ for mood in ("dawn","day","dusk","night"):
 assert ".horizon-art .wanderer-pose{opacity:0" in css
 print("All four illustrated poses and CSS visibility selectors present.")
 
-assert "crescent-mask" in svg and "celestial-moon" in svg and "celestial-sun" in svg
-assert 'data-mood="night"] .horizon-art .celestial-moon' in css
-assert 'data-mood="day"] .horizon-art .celestial-sun' in css
-print("Sun and moon visibility and crescent shape rules passed.")
+tree=ET.parse('eustochia-journey.svg')
+ns={'s':'http://www.w3.org/2000/svg'}
+orb=tree.findall('.//s:g[@class="celestial-orb"]',ns)
+assert len(orb)==1 and 'crescent-mask' not in svg and 'celestial-moon' not in svg
+assert orb[0].find('s:circle[@fill="url(#orb)"]',ns).attrib['cx']=='638'
+assert all('opacity:0' not in rule for rule in re.findall(r'[^{}]*celestial-orb[^{}]*\{[^{}]*\}',css))
+assert all(x in css for x in ('--disc-top','--disc-bottom','--glow-core'))
+print("Single stationary orb, four inherited light palettes.")
 
 assert not re.search(r'\[data-mood="[^"]+"\]\s+\.hero-art\s+\.mood-toggle\{[^}]*(?:left|top|right|bottom):',css), 'Mood-specific button position found' 
 print('Celestial control position stays fixed across moods.')
@@ -96,10 +100,18 @@ assert 'font-family:"Site Handwritten"' in css and 'data:font/ttf;base64,' in cs
 assert Path('licenses/Caveat-OFL.txt').read_text().startswith('Copyright 2014 The Caveat Project Authors')
 
 
-# The touch/narrow layout updates artwork color directly, retaining a tiny
-# opacity/transform transition and the existing reduced-motion override.
+# The touch/narrow layout eases lighting only, not the many paths, retaining
+# a tiny opacity/transform transition and the reduced-motion override.
 assert '@media (max-width:780px), (hover:none) and (pointer:coarse)' in css
 assert '.theme-ready .horizon-art ellipse,.theme-ready .horizon-art g{transition:none}' in css
 assert '.horizon-art rect[filter="url(#grain)"]{display:none}' in css
+assert '.theme-ready .horizon-art stop{transition:stop-color .24s ease-in-out}' in css
 assert 'touch-action:manipulation' in css
 print('Mobile theme avoids per-path interpolation and filtered grain.')
+
+# Reserve the reset control's grid column and spanning rows before it exists.
+assert 'grid-template-columns:minmax(0,1fr) 52px' in css
+assert 'grid-template-rows:1fr 1fr;gap:.25rem .35rem;height:44px' in css
+assert 'grid-column:2;grid-row:1 / 3' in css
+assert 'min-height:3.65rem' in css
+print("Mobile caption reserves reset track and a stable caption height.")

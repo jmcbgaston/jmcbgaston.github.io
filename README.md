@@ -28,8 +28,9 @@ The original **Eustochia** scene (good aim, from Greek εὐστοχία) portra
 
 The traveler has four poses on the same mountain ridge: cooking at dawn, standing by day, resting by the fire at dusk, and sleeping beside the cold campfire at night.
 
-The three solar moods show a full sun with a soft corona; night shows a crescent moon. The hover/focus cycle stays in a fixed position in every mood.
+A single stationary luminous orb changes color and glow with the four palettes. The hover/focus cycle stays in a fixed position in every mood.
 
-The local clock includes seconds and the visitor’s short local timezone. A small Reset button appears only when the current mood differs from the local-time mood; reset clears the session preview.
+The local clock includes seconds and the visitor’s short local timezone. A small Reset button appears only when the current mood differs from the local-time mood; reset clears the session preview. The mobile caption reserves its reset slot, keeping the layout steady when the control appears.
 
 A discreet, accessible handwritten AI credit appears beside the home hero or article footer on hover, keyboard focus, or tap. It uses a self-contained Caveat subset (SIL OFL 1.1, see licenses/Caveat-OFL.txt) with local cursive fallbacks and no external font requests.
+
